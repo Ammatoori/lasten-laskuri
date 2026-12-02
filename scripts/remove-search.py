@@ -98,6 +98,30 @@ for old, new in replacements:
     js = js.replace(old, new)
 app.write_text(js, encoding="utf-8")
 
+# Simplify the medicine heading and prioritize dosage information visually.
+js = app.read_text(encoding="utf-8")
+old_subheading = '<p>' + '$' + '{htmlEsc(d.category)} · Excel-rivi ' + '$' + '{d.sourceRow}</p>'
+assert old_subheading in js, "Excel source row subheading not found"
+js = js.replace(old_subheading, "", 1)
+
+start_marker = '<div class="infochips"><span class="chip">Annostelu: '
+start = js.index(start_marker)
+assert start >= 0, "Original dosage chips not found"
+end = js.index('</div>', start)
+assert end >= 0, "Dosage chips ending not found"
+original_chips = js[start:end + len('</div>')]
+new_chips = """<div class="infochips drug-meta"><span class="chip strength-chip">Vahvuus: ${htmlEsc(d.strength||'—')}</span><span class="chip dosage-chip">Annostelu: ${htmlEsc(d.doseText||'—')}</span></div>"""
+js = js.replace(original_chips, new_chips, 1)
+app.write_text(js, encoding="utf-8")
+
+css = style.read_text(encoding="utf-8")
+css += """
+.infochips.drug-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.drug-meta .strength-chip{font-size:13px}
+.drug-meta .dosage-chip{font-size:18px;font-weight:800;line-height:1.45}
+"""
+style.write_text(css, encoding="utf-8")
+
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v09"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v10"), encoding="utf-8")
