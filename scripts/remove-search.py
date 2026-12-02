@@ -73,11 +73,11 @@ app.write_text(js, encoding="utf-8")
 
 css = style.read_text(encoding="utf-8")
 css += """
-.dosepairs{display:grid;grid-template-columns:1fr;gap:12px;margin:13px 0}
-.pairtile{padding:16px;background:var(--bg);border-radius:12px}
-.pairlabel{font-size:14px;color:var(--muted);margin-bottom:7px;font-weight:650}
-.pairvalue{font-size:21px;font-weight:750;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--text)}
-.totalvalue{font-size:26px}
+.dosepairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.pairtile{min-width:0;padding:12px;background:var(--bg);border-radius:12px}
+.pairlabel{font-size:clamp(11px,2.4vw,14px);color:var(--muted);margin-bottom:7px;font-weight:650}
+.pairvalue{font-size:clamp(15px,3.8vw,21px);font-weight:750;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--text);overflow-wrap:anywhere}
+.totalvalue{font-size:clamp(16px,4vw,24px)}
 .pairvalue .red{color:var(--red)!important;font-weight:850}
 .pairvalue .calc{color:var(--text)}
 """
@@ -124,4 +124,4 @@ style.write_text(css, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v11"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v12"), encoding="utf-8")
