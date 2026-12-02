@@ -9,7 +9,11 @@ style = root / "style.css"
 html = index.read_text(encoding="utf-8")
 field = '<label class="field">Hae tai valitse lääke<input id="search" type="search" placeholder="Hae lääkkeen nimellä..." autocomplete="off"></label>'
 assert field in html, "Search field not found in HTML"
-index.write_text(html.replace(field, ""), encoding="utf-8")
+html = html.replace(field, "")
+weight_label = 'Paino <span>kg</span><input id="weight"'
+assert weight_label in html, "Weight field label not found"
+html = html.replace(weight_label, 'Paino <span class="required-mark" aria-label="pakollinen">*</span> <span>kg</span><input id="weight"', 1)
+index.write_text(html, encoding="utf-8")
 
 js = app.read_text(encoding="utf-8")
 old = "const q=$('search').value.toLocaleLowerCase('fi').trim();"
@@ -122,6 +126,12 @@ css += """
 """
 style.write_text(css, encoding="utf-8")
 
+css = style.read_text(encoding="utf-8")
+css += """
+.patientgrid label .required-mark{color:var(--red);font-size:17px;font-weight:850;margin-left:2px}
+"""
+style.write_text(css, encoding="utf-8")
+
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v12"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v13"), encoding="utf-8")
