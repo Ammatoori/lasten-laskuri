@@ -4,6 +4,7 @@ root = Path("_site")
 index = root / "index.html"
 app = root / "app.js"
 sw = root / "sw.js"
+style = root / "style.css"
 
 html = index.read_text(encoding="utf-8")
 field = '<label class="field">Hae tai valitse lääke<input id="search" type="search" placeholder="Hae lääkkeen nimellä..." autocomplete="off"></label>'
@@ -22,6 +23,12 @@ assert old in js, "Search listener not found"
 js = js.replace(old, "")
 app.write_text(js, encoding="utf-8")
 
+css = style.read_text(encoding="utf-8")
+old_size = "font-size:clamp(54px,14vw,92px)"
+new_size = "font-size:clamp(18px,4.6vw,28px)"
+assert old_size in css, "YLI warning CSS size not found"
+style.write_text(css.replace(old_size, new_size), encoding="utf-8")
+
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v02"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v03"), encoding="utf-8")
