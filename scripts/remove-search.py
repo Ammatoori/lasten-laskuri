@@ -27,8 +27,15 @@ css = style.read_text(encoding="utf-8")
 old_size = "font-size:clamp(54px,14vw,92px)"
 new_size = "font-size:clamp(18px,4.6vw,28px)"
 assert old_size in css, "YLI warning CSS size not found"
-style.write_text(css.replace(old_size, new_size), encoding="utf-8")
+css = css.replace(old_size, new_size)
+old_volume = ".mainvol{font-size:clamp(39px,10vw,57px)"
+assert old_volume in css, "Main calculated volume size not found"
+css = css.replace(old_volume, ".mainvol{font-size:clamp(26px,6.8vw,38px)")
+old_color = ".over .mainvol{color:var(--red)}"
+assert old_color in css, "Overdose volume rule not found"
+css = css.replace(old_color, ".mainvol,.over .mainvol{color:var(--accent)}")
+style.write_text(css, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v03"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v04"), encoding="utf-8")
