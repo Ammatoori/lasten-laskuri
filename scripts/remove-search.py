@@ -59,16 +59,13 @@ old_ideal = "fmt(c.idealPerKg,4)"
 assert old_actual in js and old_ideal in js, "Dose result formatting not found"
 js = js.replace(old_actual, "fmt(c.actualPerKg,2)")
 js = js.replace(old_ideal, "fmt(c.idealPerKg,2)")
-# Combine rounded and calculated doses into two readable rows.
+# Consolidate rounded and calculated dose results in two rows
 start_marker = '<div class="resultgrid"><div class="tile"><span>Pyöristetty annos</span>'
 start = js.index(start_marker)
 assert start >= 0, "Original dose grid not found"
-end_marker = '</div></div>' + ' = sw.read_text(encoding="utf-8")
-assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v07"), encoding="utf-8")
- + '{overNote}'
+end_marker = '</div></div>' + '$' + '{overNote}'
 end = js.index(end_marker, start)
-assert end >= 0, "Original dose grid ending not found"
+assert end >= 0, "Original dose grid end not found"
 old_grid = js[start:end + len('</div></div>')]
 new_grid = """<div class="dosepairs"><div class="pairtile"><div class="pairlabel">Pyöristetty / laskennallinen annos</div><div class="pairvalue"><span class="${c.over?'red':''}">${fmt(c.actualPerKg,2)}</span> / <span class="calc">${fmt(c.idealPerKg,2)}</span> ${htmlEsc(c.unit)}</div></div><div class="pairtile"><div class="pairlabel">Pyöristetty / laskennallinen kokonaisannos</div><div class="pairvalue totalvalue"><span class="${c.over?'red':''}">${fmt(c.actualMg*(d.doseUnit==='ug'?1000:1),2)}</span> / <span class="calc">${fmt(c.theoreticalMg*(d.doseUnit==='ug'?1000:1),2)}</span> ${htmlEsc(d.doseUnit)}</div></div></div>"""
 js = js.replace(old_grid, new_grid, 1)
@@ -88,4 +85,4 @@ style.write_text(css, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v06"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v07"), encoding="utf-8")
