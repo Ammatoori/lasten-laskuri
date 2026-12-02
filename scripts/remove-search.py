@@ -114,15 +114,21 @@ assert start >= 0, "Original dosage chips not found"
 end = js.index('</div>', start)
 assert end >= 0, "Dosage chips ending not found"
 original_chips = js[start:end + len('</div>')]
-new_chips = """<div class="infochips drug-meta"><span class="chip dosage-chip">Annostelu: ${htmlEsc(d.doseText||'—')}</span><span class="chip strength-chip">Vahvuus: ${htmlEsc(d.strength||'—')}</span>${d.maxAbsoluteMg!=null?'<span class="chip max-chip">Maksimiannos: '+fmt(d.maxAbsoluteMg,2)+' mg</span>':''}</div>"""
+new_chips = """<div class="infochips drug-meta"><span class="chip dosage-chip">Annostelu: ${htmlEsc(d.doseText||'—')}</span><span class="chip strength-chip">Vahvuus: ${htmlEsc(d.strength||'—')}</span>${d.maxAbsoluteMg!=null?'<span class="max-chip">(maksimiannos '+fmt(d.maxAbsoluteMg,2)+' mg)</span>':''}</div>"""
 js = js.replace(original_chips, new_chips, 1)
+# Hide only redundant source notes such as "max 15 mg" when the same
+# absolute maximum is already displayed alongside the medicine details.
+old_note = "if(d.note)sourceNotes+="
+new_note = "if(d.note && !(d.maxAbsoluteMg!=null && /^max\\s*[\\d.,]+\\s*mg\\s*$/i.test(d.note.trim())))sourceNotes+="
+assert old_note in js, "Source note rendering not found"
+js = js.replace(old_note, new_note, 1)
 app.write_text(js, encoding="utf-8")
 
 css = style.read_text(encoding="utf-8")
 css += """
 .infochips.drug-meta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
 .drug-meta .strength-chip{font-size:13px}
-.drug-meta .dosage-chip{font-size:18px;font-weight:800;line-height:1.45}\n.drug-meta .max-chip{font-size:15px;font-weight:750}
+.drug-meta .dosage-chip{font-size:18px;font-weight:800;line-height:1.45}\n.drug-meta .max-chip{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
 """
 style.write_text(css, encoding="utf-8")
 
@@ -134,4 +140,4 @@ style.write_text(css, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v14"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v15"), encoding="utf-8")
