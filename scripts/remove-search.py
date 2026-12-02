@@ -43,6 +43,12 @@ css += """
 [data-theme=dark] .dosebox.over .mainvol,
 [data-theme=dark] .resultgrid .tile strong.red { color:#83baff !important; }
 """
+# Make the exact calculated volume under the blue rounded volume easier to read.
+# Keep the rounded value and YLI warning styles unchanged.
+css += """
+.dosebox .small { font-size:17px; font-weight:650; line-height:1.45; margin-top:5px; }
+.dosebox .dosecaption { font-size:15px; line-height:1.4; }
+"""
 style.write_text(css, encoding="utf-8")
 
 # Show per-kilogram dose values at a practical two-decimal precision,
@@ -57,4 +63,4 @@ app.write_text(js, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v05"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v06"), encoding="utf-8")
