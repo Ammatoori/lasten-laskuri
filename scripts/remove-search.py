@@ -34,8 +34,27 @@ css = css.replace(old_volume, ".mainvol{font-size:clamp(26px,6.8vw,38px)")
 old_color = ".over .mainvol{color:var(--red)}"
 assert old_color in css, "Overdose volume rule not found"
 css = css.replace(old_color, ".mainvol,.over .mainvol{color:var(--accent)}")
+# Keep the calculated volumes/doses blue even if an overdose warning is shown.
+# YLI!!! itself remains red and prominent.
+css += """
+.dosebox .mainvol, .dosebox.over .mainvol,
+.resultgrid .tile strong.red { color:#1268bf !important; }
+[data-theme=dark] .dosebox .mainvol,
+[data-theme=dark] .dosebox.over .mainvol,
+[data-theme=dark] .resultgrid .tile strong.red { color:#83baff !important; }
+"""
 style.write_text(css, encoding="utf-8")
+
+# Show per-kilogram dose values at a practical two-decimal precision,
+# without changing any underlying calculations or overdose detection.
+js = app.read_text(encoding="utf-8")
+old_actual = "fmt(c.actualPerKg,4)"
+old_ideal = "fmt(c.idealPerKg,4)"
+assert old_actual in js and old_ideal in js, "Dose result formatting not found"
+js = js.replace(old_actual, "fmt(c.actualPerKg,2)")
+js = js.replace(old_ideal, "fmt(c.idealPerKg,2)")
+app.write_text(js, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v04"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v05"), encoding="utf-8")
