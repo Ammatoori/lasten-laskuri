@@ -128,10 +128,10 @@ style.write_text(css, encoding="utf-8")
 
 css = style.read_text(encoding="utf-8")
 css += """
-.patientgrid label .required-mark{color:var(--red);font-size:17px;font-weight:850;margin-left:2px}
+.patientgrid label span.required-mark{color:#d00020 !important;font-size:19px;font-weight:900;margin-left:2px}
 """
 style.write_text(css, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v13"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v14"), encoding="utf-8")
