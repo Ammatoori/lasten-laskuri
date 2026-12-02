@@ -86,7 +86,7 @@ style.write_text(css, encoding="utf-8")
 # Round syringe volumes to 0.01 ml, while keeping the unrounded calculation.
 js = app.read_text(encoding="utf-8")
 replacements = [
-    ("Math.floor(unroundedMl*10+0.5+1e-10)/10", "Math.floor(unroundedMl*100+0.5+1e-10)/100"),
+    ("Math.floor(unroundedMl*10+0.5+1e-10)/10", "Math.floor(unroundedMl*100+0.1+1e-9)/100"),
     ("underMeasurable:unroundedMl<0.1", "underMeasurable:unroundedMl<0.01"),
     ("Pyöristetty tilavuus · 0,1 ml", "Pyöristetty tilavuus · 0,01 ml"),
     ("fmt(c.roundedMl,1)", "fmt(c.roundedMl,2)"),
@@ -100,4 +100,4 @@ app.write_text(js, encoding="utf-8")
 
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v08"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v09"), encoding="utf-8")
