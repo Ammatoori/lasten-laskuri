@@ -138,6 +138,19 @@ css += """
 """
 style.write_text(css, encoding="utf-8")
 
+# Allow direct keyboard entry of body weight, including Finnish decimal commas.
+html = index.read_text(encoding="utf-8")
+old_input = 'id="weight" inputmode="decimal" type="number" min="0" step="0.1"'
+new_input = 'id="weight" inputmode="decimal" type="text" autocomplete="off"'
+assert old_input in html, "Weight number input not found"
+index.write_text(html.replace(old_input, new_input, 1), encoding="utf-8")
+
+js = app.read_text(encoding="utf-8")
+old_weight = "const weight=()=>Number($('weight').value);"
+new_weight = "const weight=()=>Number($('weight').value.trim().replace(',', '.'));"
+assert old_weight in js, "Weight parser not found"
+app.write_text(js.replace(old_weight, new_weight, 1), encoding="utf-8")
+
 service_worker = sw.read_text(encoding="utf-8")
 assert "lasten-laakelaskuri-v01" in service_worker
-sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v15"), encoding="utf-8")
+sw.write_text(service_worker.replace("lasten-laakelaskuri-v01", "lasten-laakelaskuri-v16"), encoding="utf-8")
